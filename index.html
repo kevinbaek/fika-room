@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fika Room</title>
+<meta name="description" content="Real café footage with a mixer for café music, chatter, rain, a log fire and white noise.">
+<meta property="og:title" content="Fika Room">
+<meta property="og:description" content="Real café footage with a mixer for café music, chatter, rain, a log fire and white noise.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kevinbaek.github.io/fika-room/video/counter.jpg">
+<meta name="theme-color" content="#ecdcc0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* White plaster, birch ply, slate blue, one lingonberry red */
+:root{color-scheme:light dark;--bg:light-dark(#fafbfa,#161c20);--ink:light-dark(#1d262b,#eef1ef);--soft:light-dark(#59666c,#a6b2b7);--line:light-dark(#dde2e1,#2f3a40);--wash:light-dark(#eff2f1,#1f282d);--birch:light-dark(#ecdcc0,#4a3d2c);--ply:light-dark(#c9ae82,#2b2318);--ply2:light-dark(#f5ead6,#6b583e);--blue:light-dark(#37596b,#8fb4c6);--onblue:light-dark(#ffffff,#132028);--red:light-dark(#ae2330,#d23b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Pretendard Variable',Pretendard,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.006em;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.032em;line-height:1.08}h2{font-size:30px}h3{font-size:14px;font-weight:500;color:var(--soft)}
+.in{max-width:1240px;margin:auto;padding-inline:max(18px,3.4vw)}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--f:var(--ink);--t:var(--line)}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--f) var(--v,50%),var(--t) var(--v,50%))}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--f) var(--v,50%),var(--t) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--f);border:0}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--f);border:0}
+.txt{background:none;border:0;padding:0;min-height:44px;font-weight:500;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.txt:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{background:var(--birch)}
+#hero{position:relative;height:clamp(300px,60svh,680px);overflow:hidden;color:#fff;background:#1d262b url(video/counter.jpg) center/cover}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}#hero video.on{opacity:1}
+#hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(16,20,22,.66),transparent 40%,transparent 66%,rgba(16,20,22,.66));pointer-events:none}
+#hero header{position:absolute;z-index:1;inset:0 0 auto;padding-top:clamp(20px,3vw,36px);text-shadow:0 1px 16px rgba(0,0,0,.4)}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.045em}header p{margin-top:8px;font-size:17px}
+#views{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:0 24px}
+#views button{min-height:44px;border:0;background:none;padding:0;color:#fff;font-size:15px;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#views button span{padding-bottom:5px;border-bottom:2px solid transparent}#views button[aria-pressed=true] span{border-color:#fff}#views button:hover span{border-color:rgba(255,255,255,.6)}#views button:last-child{margin-left:auto}
+#stage:fullscreen{display:flex;flex-direction:column}#stage:fullscreen #hero{height:auto;flex:1}
+.bar{position:relative;background-color:var(--birch);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .11' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='900' height='220' filter='url(%23g)' opacity='.62'/%3E%3C/svg%3E")}
+.bar::after{content:'';display:block;height:12px;background:repeating-linear-gradient(var(--ply2) 0 2px,var(--ply) 2px 3px)}
+.bar .in{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(130px,210px) auto;gap:8px 24px;align-items:center;padding-block:16px}
+#play{width:64px;height:64px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .15s}#play:active{transform:scale(.95)}
+#play svg{width:26px;height:26px;fill:currentColor}#play .b,.playing #play .a{display:none}.playing #play .b{display:block}
+#now{font-size:21px;font-weight:600;letter-spacing:-.022em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sub{font-size:15px;color:light-dark(#574a36,#d9ccb6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vol label{font-size:14px;display:block;margin-bottom:-8px}.bar input[type=range]{--t:light-dark(rgba(29,38,43,.26),rgba(238,241,239,.28))}
+.tl{display:flex;gap:8px;align-items:center}
+.tl>*{height:44px;border-radius:4px;border:1px solid light-dark(rgba(29,38,43,.42),rgba(238,241,239,.42));background:light-dark(rgba(255,255,255,.5),rgba(0,0,0,.16));padding:0 14px;font-weight:500}.tl option{color:#1d262b;background:#fff}
+@media(max-width:860px){.bar .in{grid-template-columns:auto minmax(0,1fr) auto}.vol{grid-column:1/-1;display:flex;gap:14px;align-items:center;order:9}.vol label{flex:none;margin:0}}
+@media(max-width:560px){.bar .in{grid-template-columns:auto minmax(0,1fr)}.tl{grid-column:1/-1}.tl>*{flex:1}#hero{height:clamp(320px,56svh,520px)}#views button:last-child{margin-left:0}#views{gap:0 20px}}
+</style>
+<div id="stage">
+<section id="hero" aria-label="Café footage">
+<video id="va" muted loop playsinline aria-hidden="true"></video><video id="vb" muted loop playsinline aria-hidden="true"></video>
+<header><div class="in"><h1>Fika Room</h1><p>Café music and background sound, mixed your way.</p></div></header>
+<div id="views" class="in"><button data-v="counter" aria-pressed="true"><span>Busy counter</span></button><button data-v="table"><span>At the table</span></button><button data-v="night"><span>Night street</span></button><button data-v="auto"><span>Rotate</span></button><button><span id="full">Full screen</span></button></div>
+</section>
+<section class="bar" aria-label="Playback"><div class="in">
+<button id="play" aria-label="Play"><svg class="a" viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+<div aria-live="polite"><p id="now">Morning café</p><p id="sub">Press play or the space bar</p></div>
+<div class="vol"><label for="master">Volume</label><input type="range" id="master" min="0" max="100"></div>
+<div class="tl"><button id="next">Next tune</button><select id="timer" aria-label="Stop automatically"><option value="0">Keep playing</option><option value="30">Stop in 30 min</option><option value="60">Stop in 1 hour</option><option value="120">Stop in 2 hours</option><option value="240">Stop in 4 hours</option></select></div>
+</div></section>
+</div>
+
+<style>
+main{padding-block:44px 56px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+#sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px;margin-top:14px}
+.set{position:relative;display:grid}.set button:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:124px;padding:14px;text-align:left;border:0;border-radius:4px;background:var(--wash);transition:background .2s}
+.set b{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}.set small{font-size:13px;line-height:1.4;color:var(--soft)}
+.set button:first-child:hover{background:var(--line)}.set [aria-pressed=true],.set button[aria-pressed=true]:hover{background:var(--blue)!important;color:var(--onblue)}.set [aria-pressed=true] small{color:inherit;opacity:.86}
+[aria-pressed=true]+.x{color:var(--onblue)}.x{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;font-size:18px}.set:has(.x) b{padding-right:22px}
+.two{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:40px 64px;margin-top:52px}
+#music{margin-top:14px;border-top:1px solid var(--ink)}
+#music label{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+#music b{font-weight:500;font-size:17px;letter-spacing:-.015em;grid-column:1;grid-row:1}#music small{grid-column:1;font-size:14px;color:var(--soft)}
+#music input{appearance:none;-webkit-appearance:none;margin:0;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--soft);grid-column:2;grid-row:1/3}
+#music :checked{border:6px solid var(--red)}#music label:has(:checked) b{font-weight:700}
+.mv{margin-top:14px}.mv label{font-size:14px;color:var(--soft)}
+#amb{margin-top:14px;columns:2 270px;column-gap:48px;border-top:1px solid var(--ink)}
+.grp{break-inside:avoid;padding-bottom:18px}.grp h3{padding:14px 0 4px}
+.s{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,38%);gap:14px;align-items:center;border-bottom:1px solid var(--line)}
+.s button{display:flex;align-items:center;gap:12px;min-height:47px;background:none;border:0;padding:0;text-align:left;line-height:1.25}
+.s i{flex:none;width:32px;height:18px;border-radius:9px;border:1.5px solid var(--soft);position:relative;transition:background .2s}.s i::after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--soft);transition:transform .2s}
+.s.on button{font-weight:600}.s.on i{background:var(--blue);border-color:var(--blue)}.s.on i::after{background:var(--onblue);transform:translateX(14px)}
+.s.on input{--f:var(--blue)}.s:not(.on) input{--f:var(--soft);opacity:.55}
+@keyframes talk{50%{opacity:.25}}.s.wait i{animation:talk .8s steps(2) infinite}.s em{display:block;font-style:normal;font-size:13px;font-weight:400;color:var(--red)}
+footer{background:var(--wash);padding-block:28px 44px;font-size:14px;color:var(--soft)}footer p{max-width:72ch}
+details{margin-top:12px}summary{cursor:pointer;min-height:32px;font-weight:500}footer ul{margin:8px 0 0;padding-left:18px;max-width:92ch}footer li{margin-top:4px}footer a{color:inherit;text-underline-offset:3px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);margin-top:40px}#music{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:48px}main{padding-top:32px}}
+</style>
+<main class="in">
+<section><div class="hd"><h2>Pick a mood</h2><button id="save" class="txt" hidden>Save this mix</button></div><div id="sets"></div></section>
+<div class="two">
+<section><div class="hd"><h2>Music</h2></div><div id="music" role="radiogroup" aria-label="Music"></div><div class="mv"><label for="mvol">Music volume</label><input type="range" id="mvol" min="0" max="100"></div></section>
+<section><div class="hd"><h2>Background</h2><button id="off" class="txt">Turn all off</button></div><div id="amb"></div></section>
+</div>
+</main>
+<footer><div class="in"><p>On speakers, keep them well away from your microphone. Loud chatter can end up in your voice transcription.</p>
+<details><summary>Sound and video credits</summary><ul>
+<li>The music is not a recording. This page writes and plays each tune live, using the instrument samples below.</li>
+<li>Piano: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a>, Alexander Holm (CC BY 3.0). Electric piano: <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a>, Jeff Learman (CC BY 4.0).</li>
+<li>Guitar: <a href="https://github.com/freepats/spanish-classical-guitar">FreePats Spanish Classical Guitar</a> (CC0). Double bass: <a href="https://github.com/sfzinstruments/dsmolken.double-bass">D. Smolken Double Bass</a> (CC0). Drums and percussion: <a href="https://github.com/sfzinstruments/virtuosity_drums">Virtuosity Drums</a> and <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> (CC0).</li>
+<li>Ocean waves: <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a> (CC BY). Stream: <a href="https://freesound.org/people/gluckose/sounds/333987/">gluckose</a> (CC0). Forest birds: <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a> (CC0). All three via <a href="https://github.com/rafaelmardojai/blanket">Blanket</a>.</li>
+<li>Other background recordings via <a href="https://github.com/remvze/moodist">Moodist</a> (Pixabay Content License or CC0). White, pink and brown noise are generated by this page.</li>
+<li>All recordings were trimmed and level-matched.</li>
+<li>Video: <a href="https://www.pexels.com/video/bustling-coffee-shop-with-baristas-and-customers-29719125/">Kelly</a>, <a href="https://www.pexels.com/video/people-in-a-coffee-shop-6828710/">Kampus Production</a> and <a href="https://www.pexels.com/video/nighttime-urban-coffee-shop-scene-with-pedestrians-39681347/">Daneswara Eka</a> (Pexels License), edited to loop.</li>
+<li>Typeface: <a href="https://github.com/orioncactus/pretendard">Pretendard</a> (SIL Open Font License).</li></ul></details></div></footer>
+
+<script src="music.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const MUSIC = [['jazz', 'Jazz trio', 'Piano, double bass, brushed drums'], ['bossa', 'Bossa nova', 'Nylon guitar, light percussion'], ['lofi', 'Lo-fi', 'Electric piano over a slow beat'], ['acoustic', 'Acoustic guitar', 'Soft fingerpicking'], ['piano', 'Slow piano', 'Solo, with plenty of space'], ['', 'No music', 'Background sound only']];
+const AMB = [['People', [['cafe', 'Café chatter'], ['restaurant', 'Restaurant'], ['hall', 'Busy hall'], ['library', 'Quiet library']]], ['Steady noise', [['white', 'White noise'], ['pink', 'Pink noise'], ['brown', 'Brown noise']]], ['Nature', [['rain', 'Rain on the window'], ['fire', 'Log fire'], ['waves', 'Ocean waves'], ['stream', 'Stream'], ['birds', 'Forest birds']]], ['Outside', [['street', 'Street'], ['train', 'On a train']]]];
+const NOISE = ['white', 'pink', 'brown'], NAME = Object.fromEntries([...MUSIC.map(m => [m[0], m[1]]), ...AMB.flatMap(g => g[1])]);
+const SETS = [['Morning café', 'jazz', 70, { cafe: 60 }, 'counter'], ['Lunch rush', 'bossa', 65, { restaurant: 60, cafe: 45 }, 'table'], ['Rainy afternoon', 'piano', 70, { rain: 55, cafe: 35 }, 'table'], ['Late evening', 'lofi', 70, { fire: 65, rain: 25 }, 'night'], ['Forest café', 'acoustic', 70, { birds: 45, stream: 40, cafe: 25 }, 'table'], ['Blend into the crowd', 'bossa', 55, { hall: 80, cafe: 70, pink: 30 }, 'counter'], ['Noise only', '', 70, { brown: 70, library: 45 }, 'night']];
+const KEY = 'talk-cafe-v1', st = { music: 'jazz', mvol: 70, master: 80, view: 'counter', amb: { cafe: { on: true, v: 60 } }, mine: [] };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { }
+st.mine.forEach(s => { s[0] = s[0].replace(/^내 조합 /, 'My mix '); });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } };
+const level = k => (st.amb[k] ||= { on: false, v: 50 });
+const curve = v => Math.pow(v / 100, 1.7) * 1.6;
+const fill = el => el.style.setProperty('--v', el.value + '%');
+
+/* ── 소리 ── */
+let ctx, out, musicBus, ambBus, band, index, playing = false, tune = null, loading = 0, stopAt = 0, haltT = 0;
+const nodes = {}, bufs = {};
+const get = async n => { const r = await fetch('audio/' + n + '.mp3'); if (!r.ok) throw Error(r.status); return ctx.decodeAudioData(await r.arrayBuffer()); };
+async function busy(p) { loading++; status(); try { return await p; } finally { loading--; status(); } }
+function setup() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' });
+  const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 6; lim.ratio.value = 14; lim.attack.value = .003; lim.release.value = .25;
+  out = ctx.createGain(); out.gain.value = 0; musicBus = ctx.createGain(); ambBus = ctx.createGain(); musicBus.gain.value = curve(st.mvol);
+  musicBus.connect(lim); ambBus.connect(lim); lim.connect(out); out.connect(ctx.destination);
+  band = new Cafe.Band(ctx, musicBus, async (n, make) => { index ||= await (await fetch('audio/index.json')).json(); return make(n, await get(n), index[n]); }, t => { tune = t; status(); });
+}
+async function setAmb(k) {
+  if (!ctx) return; const a = level(k); let n = nodes[k];
+  if (!a.on) { if (n) { n.g.gain.setTargetAtTime(0, ctx.currentTime, .25); const s = n.src; setTimeout(() => { try { s.stop(); } catch { } }, 1600); delete nodes[k]; } return; }
+  if (!n) {
+    n = nodes[k] = { g: ctx.createGain(), src: ctx.createBufferSource() }; n.g.gain.value = 0; n.g.connect(ambBus); const card = $('s-' + k); card.classList.add('wait');
+    try { bufs[k] ||= NOISE.includes(k) ? Cafe.noise(ctx, k) : Cafe.loopable(ctx, await busy(get(k))); }
+    catch { if (nodes[k] === n) delete nodes[k]; a.on = false; card.classList.remove('wait'); draw(); card.querySelector('em').textContent = 'Could not load. Try again.'; return; }
+    card.classList.remove('wait'); if (nodes[k] !== n) return;
+    n.src.buffer = bufs[k]; n.src.loop = true; n.src.connect(n.g); n.src.start(0, Math.random() * bufs[k].duration);
+  }
+  n.g.gain.setTargetAtTime(curve(a.v), ctx.currentTime, .3);
+}
+async function setMusic() { if (!band) return; try { await busy(band.set(st.music)); } catch { $('sub').textContent = 'Could not load the instruments. Choose the music again.'; } }
+async function play(on) {
+  if (on === playing) return; const first = !ctx; if (first) setup(); playing = on; clearTimeout(haltT);
+  document.body.classList.toggle('playing', on); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); status();
+  if (on) { if (!still) (front.classList.contains('on') ? front : back).play().catch(() => { }); await ctx.resume(); if (first) { for (const k in st.amb) setAmb(k); setMusic(); } out.gain.setTargetAtTime(curve(st.master) , ctx.currentTime, .15); }
+  else { out.gain.setTargetAtTime(0, ctx.currentTime, .08); haltT = setTimeout(() => ctx.suspend(), 500); if (stopAt) { stopAt = 0; $('timer').value = 0; } }
+}
+
+/* ── 영상: 두 겹을 번갈아 써서 장면을 부드럽게 바꾼다 ── */
+const VIEWS = ['counter', 'table', 'night'], still = matchMedia('(prefers-reduced-motion:reduce)').matches; let shown = '', front = $('va'), back = $('vb');
+function show(k) {
+  if (k === shown) return; shown = k; $('hero').style.backgroundImage = `url(video/${k}.jpg)`;
+  if (still) return; const v = back; v.onplaying = () => { if (shown !== k) return; v.classList.add('on'); const old = front; front = v; back = old; old.classList.remove('on'); setTimeout(() => { if (old !== front) old.pause(); }, 1500); v.onplaying = null; };
+  v.src = `video/${k}.mp4`; v.play().catch(() => { });
+}
+const view = k => { st.view = k; show(k === 'auto' ? shown || 'counter' : k); };
+setInterval(() => { if (st.view === 'auto' && !document.hidden) show(VIEWS[(VIEWS.indexOf(shown) + 1) % 3]); }, 45000);
+$('views').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.contains($('full'))) { try { document.fullscreenElement ? await document.exitFullscreen() : await $('stage').requestFullscreen(); } catch { $('full').textContent = 'Full screen is not available'; } return; }
+  view(b.dataset.v); draw();
+};
+document.onfullscreenchange = () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; };
+
+/* ── 화면 ── */
+const same = s => s[1] === st.music && Object.keys(NAME).filter(k => k && st.amb[k]?.on).sort().join() === Object.keys(s[3]).sort().join() && Object.entries(s[3]).every(([k, v]) => st.amb[k].v === v) && s[2] === st.mvol;
+const all = () => [...SETS, ...st.mine];
+function status() {
+  const on = Object.keys(st.amb).filter(k => st.amb[k].on), hit = all().find(same), left = stopAt ? Math.max(1, Math.ceil((stopAt - Date.now()) / 60000)) : 0;
+  $('now').textContent = hit ? hit[0] : [st.music && NAME[st.music], ...on.map(k => NAME[k])].filter(Boolean).join(' + ') || 'Nothing selected';
+  $('sub').textContent = !playing ? (ctx ? 'Paused' : 'Press play or the space bar') : loading ? 'Loading sounds' : [st.music && tune ? `${NAME[st.music]}, ${tune.key}, ${tune.bpm} BPM` : 'Playing background sound', left && `${left >= 60 ? Math.floor(left / 60) + ' h ' : ''}${left % 60 ? left % 60 + ' min ' : ''}left`].filter(Boolean).join(' · ');
+  $('next').disabled = !st.music; $('next').style.opacity = st.music ? 1 : .4;
+}
+function draw() {
+  const parts = s => [s[1] && NAME[s[1]], ...Object.keys(s[3]).map(k => NAME[k])].filter(Boolean).map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join(', ');
+  $('sets').innerHTML = all().map((s, i) => `<div class="set"><button data-i="${i}" aria-pressed="${same(s)}"><b>${s[0]}</b><small>${parts(s)}</small></button>${i < SETS.length ? '' : `<button class="x" data-x="${i - SETS.length}" aria-label="Delete ${s[0]}">×</button>`}</div>`).join('');
+  $('save').hidden = all().some(same);
+  for (const [k] of MUSIC) $('m-' + k).checked = k === st.music;
+  for (const k in NAME) if ($('s-' + k)) { const a = level(k), c = $('s-' + k); c.classList.toggle('on', a.on); c.querySelector('button').setAttribute('aria-pressed', a.on); const r = c.querySelector('input'); r.value = a.v; fill(r); if (a.on) c.querySelector('em').textContent = ''; }
+  $('mvol').value = st.mvol; $('master').value = st.master; fill($('mvol')); fill($('master'));
+  document.querySelectorAll('#views [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.view));
+  status(); save();
+}
+function use(s) {
+  const m = st.music; st.music = s[1]; st.mvol = s[2]; for (const k in NAME) if (k && $('s-' + k)) { const a = level(k); a.on = k in s[3]; if (a.on) a.v = s[3][k]; }
+  if (s[4] && st.view !== 'auto') view(s[4]); draw(); if (ctx) { musicBus.gain.setTargetAtTime(curve(st.mvol), ctx.currentTime, .2); for (const k in st.amb) setAmb(k); if (m !== st.music) setMusic(); }
+}
+$('music').innerHTML = MUSIC.map(([k, n, d]) => `<label><input type="radio" name="music" id="m-${k}" value="${k}"><b>${n}</b><small>${d}</small></label>`).join('');
+$('amb').innerHTML = AMB.map(([g, l]) => `<div class="grp"><h3>${g}</h3>${l.map(([k, n]) => `<div class="s" id="s-${k}"><button data-k="${k}" aria-pressed="false"><i></i><span>${n}<em></em></span></button><input type="range" id="v-${k}" data-k="${k}" min="0" max="100" aria-label="${n} volume"></div>`).join('')}</div>`).join('');
+
+$('play').onclick = () => play(!playing);
+$('next').onclick = () => { if (!playing) play(true); else band.next(); };
+$('music').onchange = e => { st.music = e.target.value; draw(); setMusic(); };
+$('amb').onclick = e => { const b = e.target.closest('button'); if (!b) return; const a = level(b.dataset.k); a.on = !a.on; if (a.on && a.v < 5) a.v = 40; draw(); setAmb(b.dataset.k); };
+$('amb').oninput = e => { const a = level(e.target.dataset.k); a.v = +e.target.value; a.on = a.v > 0; draw(); setAmb(e.target.dataset.k); };
+$('mvol').oninput = e => { st.mvol = +e.target.value; draw(); musicBus?.gain.setTargetAtTime(curve(st.mvol), ctx.currentTime, .05); };
+$('master').oninput = e => { st.master = +e.target.value; draw(); if (playing) out.gain.setTargetAtTime(curve(st.master), ctx.currentTime, .05); };
+$('off').onclick = () => { for (const k in st.amb) { st.amb[k].on = false; setAmb(k); } draw(); };
+$('sets').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x) { st.mine.splice(+b.dataset.x, 1); draw(); } else use(all()[+b.dataset.i]);
+};
+$('save').onclick = () => {
+  let n = 1; while (st.mine.some(s => s[0] === 'My mix ' + n)) n++; st.mine.push(['My mix ' + n, st.music, st.mvol, Object.fromEntries(Object.entries(st.amb).filter(([, a]) => a.on).map(([k, a]) => [k, a.v])), st.view === 'auto' ? '' : st.view]); draw();
+};
+$('timer').onchange = e => { const m = +e.target.value; stopAt = m ? Date.now() + m * 60000 : 0; if (m && !playing) play(true); status(); };
+setInterval(() => { if (stopAt && Date.now() >= stopAt) play(false); else if (stopAt) status(); }, 5000);
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.target.closest('button,input,select,summary,a')) { e.preventDefault(); play(!playing); } });
+view(st.view); draw();
+}
+</script>
+</body>
+</html>
