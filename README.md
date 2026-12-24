@@ -5,7 +5,7 @@ Real café footage with a mixer for café music and background sound.
 **Live site:** https://kevinbaek.github.io/fika-room/
 
 - Five styles of music (jazz trio, bossa nova, lo-fi, acoustic guitar, slow piano), written and played live in the browser from instrument samples
-- 14 background sounds, each with its own switch and volume: café chatter, a busy hall, rain, a log fire, a train, white noise and more
+- 13 background sounds, each with its own switch and volume: restaurant chatter, a busy hall, rain, a log fire, a train, white noise and more
 - Seven ready-made moods, saved mixes, a stop timer and a full-screen view
 
 ## Run it locally

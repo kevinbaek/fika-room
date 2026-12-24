@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Fika Room</title>
-<meta name="description" content="Real café footage with a mixer for café music, chatter, rain, a log fire and white noise.">
+<meta name="description" content="Real café footage with a mixer for café music, restaurant chatter, rain, a log fire and white noise.">
 <meta property="og:title" content="Fika Room">
-<meta property="og:description" content="Real café footage with a mixer for café music, chatter, rain, a log fire and white noise.">
+<meta property="og:description" content="Real café footage with a mixer for café music, restaurant chatter, rain, a log fire and white noise.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kevinbaek.github.io/fika-room/video/counter.jpg">
 <meta name="theme-color" content="#ecdcc0">
@@ -120,15 +120,19 @@ details{margin-top:12px}summary{cursor:pointer;min-height:32px;font-weight:500}f
 {
 const $ = id => document.getElementById(id);
 const MUSIC = [['jazz', 'Jazz trio', 'Piano, double bass, brushed drums'], ['bossa', 'Bossa nova', 'Nylon guitar, light percussion'], ['lofi', 'Lo-fi', 'Electric piano over a slow beat'], ['acoustic', 'Acoustic guitar', 'Soft fingerpicking'], ['piano', 'Slow piano', 'Solo, with plenty of space'], ['', 'No music', 'Background sound only']];
-const AMB = [['People', [['cafe', 'Café chatter'], ['restaurant', 'Restaurant'], ['hall', 'Busy hall'], ['library', 'Quiet library']]], ['Steady noise', [['white', 'White noise'], ['pink', 'Pink noise'], ['brown', 'Brown noise']]], ['Nature', [['rain', 'Rain on the window'], ['fire', 'Log fire'], ['waves', 'Ocean waves'], ['stream', 'Stream'], ['birds', 'Forest birds']]], ['Outside', [['street', 'Street'], ['train', 'On a train']]]];
+const AMB = [['People', [['restaurant', 'Restaurant chatter'], ['hall', 'Busy hall'], ['library', 'Quiet library']]], ['Steady noise', [['white', 'White noise'], ['pink', 'Pink noise'], ['brown', 'Brown noise']]], ['Nature', [['rain', 'Rain on the window'], ['fire', 'Log fire'], ['waves', 'Ocean waves'], ['stream', 'Stream'], ['birds', 'Forest birds']]], ['Outside', [['street', 'Street'], ['train', 'On a train']]]];
 const NOISE = ['white', 'pink', 'brown'], NAME = Object.fromEntries([...MUSIC.map(m => [m[0], m[1]]), ...AMB.flatMap(g => g[1])]);
-const SETS = [['Morning café', 'jazz', 70, { cafe: 60 }, 'counter'], ['Lunch rush', 'bossa', 65, { restaurant: 60, cafe: 45 }, 'table'], ['Rainy afternoon', 'piano', 70, { rain: 55, cafe: 35 }, 'table'], ['Late evening', 'lofi', 70, { fire: 65, rain: 25 }, 'night'], ['Forest café', 'acoustic', 70, { birds: 45, stream: 40, cafe: 25 }, 'table'], ['Blend into the crowd', 'bossa', 55, { hall: 80, cafe: 70, pink: 30 }, 'counter'], ['Noise only', '', 70, { brown: 70, library: 45 }, 'night']];
-const KEY = 'talk-cafe-v1', st = { music: 'jazz', mvol: 70, master: 80, view: 'counter', amb: { cafe: { on: true, v: 60 } }, mine: [] };
+const SETS = [['Morning café', 'jazz', 45, { restaurant: 75 }, 'counter'], ['Lunch rush', 'bossa', 45, { restaurant: 75, hall: 50 }, 'table'], ['Rainy afternoon', 'piano', 55, { rain: 50, restaurant: 50 }, 'table'], ['Late evening', 'lofi', 70, { fire: 65, rain: 25 }, 'night'], ['Forest café', 'acoustic', 70, { birds: 45, stream: 40, restaurant: 25 }, 'table'], ['Blend into the crowd', 'bossa', 40, { hall: 80, restaurant: 75, pink: 30 }, 'counter'], ['Noise only', '', 70, { brown: 70, library: 45 }, 'night']];
+const KEY = 'talk-cafe-v1', st = { music: 'jazz', mvol: 45, master: 80, view: 'counter', amb: { restaurant: { on: true, v: 75 } }, mine: [] };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { }
-st.mine.forEach(s => { s[0] = s[0].replace(/^내 조합 /, 'My mix '); });
+/* Settings saved before "Café chatter" was removed: its place goes to the restaurant recording. */
+if (st.amb.cafe) { if (st.amb.cafe.on && !st.amb.restaurant?.on) st.amb.restaurant = { on: true, v: Math.max(75, st.amb.cafe.v) }; if (st.music === 'jazz' && st.mvol === 70) st.mvol = 45; delete st.amb.cafe; }
+st.mine.forEach(s => { s[0] = s[0].replace(/^내 조합 /, 'My mix '); if ('cafe' in s[3]) { s[3].restaurant ??= s[3].cafe; delete s[3].cafe; } });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } };
 const level = k => (st.amb[k] ||= { on: false, v: 50 });
 const curve = v => Math.pow(v / 100, 1.7) * 1.6;
+/* Voices sit clearly above the music */
+const TRIM = { restaurant: 1.6, hall: 1.5 };
 const fill = el => el.style.setProperty('--v', el.value + '%');
 
 /* ── 소리 ── */
@@ -153,7 +157,7 @@ async function setAmb(k) {
     card.classList.remove('wait'); if (nodes[k] !== n) return;
     n.src.buffer = bufs[k]; n.src.loop = true; n.src.connect(n.g); n.src.start(0, Math.random() * bufs[k].duration);
   }
-  n.g.gain.setTargetAtTime(curve(a.v), ctx.currentTime, .3);
+  n.g.gain.setTargetAtTime(curve(a.v) * (TRIM[k] || 1), ctx.currentTime, .3);
 }
 async function setMusic() { if (!band) return; try { await busy(band.set(st.music)); } catch { $('sub').textContent = 'Could not load the instruments. Choose the music again.'; } }
 async function play(on) {
